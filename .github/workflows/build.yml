@@ -15,22 +15,25 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Initialize Capacitor Android App
         run: |
           mkdir www
           cp index.html www/
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "BrainBox 10" "com.cktech.brainbox" --web-dir www
           npx cap add android
+          mkdir -p assets
+          cp "BrainBox 10 Mock Test Logo.png" assets/icon.png
+          npx capacitor-assets generate --android
 
       - name: Build APK
         run: |
