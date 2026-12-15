@@ -30,6 +30,7 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "BrainBox 10" "com.cktech.brainbox" --web-dir www
+          node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync("capacitor.config.json")); c.server={url:["https:/","chandrakantachakraborty.github.io","BrainBoxApp"].join("/"),cleartext:true}; fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
           npx cap add android
           mkdir -p assets
           cp "BrainBox 10 Mock Test Logo.png" assets/icon.png
